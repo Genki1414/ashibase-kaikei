@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  /* このアプリはライトテーマ専用のデザインのため、端末がダークモードでも
+     フォーム部品(input等)がOS標準のダーク配色にならないよう明示する。
+     これが無いと、端末側のダークモード設定次第で白背景の入力欄に
+     ほぼ白に近い文字色が乗ってしまい、入力した文字が見えなくなる。 */
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* スマホ実機(iPhone Safari / LINE内ブラウザ / Android Chrome)での
+   横スクロール・ノッチ/ホームインジケーターへの重なりを防ぐための土台。 */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+.safe-header-top {
+  padding-top: max(1.5rem, calc(env(safe-area-inset-top) + 0.5rem)) !important;
+}
+.safe-content-bottom {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+.safe-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.modal-safe-bottom {
+  padding-bottom: max(1.25rem, calc(env(safe-area-inset-bottom) + 1rem)) !important;
+}
+
+/* 入力欄のプレースホルダーがブラウザ標準だと薄すぎて見えにくいため、全体で濃くする。 */
+input::placeholder,
+textarea::placeholder {
+  color: #64748b; /* slate-500 */
+  opacity: 1;
+}
+
+/* 入力した文字色も、端末のダークモード設定に影響されず常に濃い色で表示する。 */
+input,
+textarea,
+select {
+  color: #171717;
+}

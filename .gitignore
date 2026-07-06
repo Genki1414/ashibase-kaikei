@@ -1,0 +1,28 @@
+# ルートの.gitignoreは/node_modules等「リポジトリ直下」だけを対象にしているため、
+# kaikei-app配下は自前で無視リストを持つ(将来別リポジトリへ切り出す際もそのまま使える)。
+
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
